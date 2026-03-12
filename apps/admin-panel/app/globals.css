@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --font-playfair: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
+  --gold: #d4af37;
+  --gold-light: #e8c84a;
+  --gold-dark: #b8960c;
+  --cream: #fff8e7;
+  --jet: #0f0f0f;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #0f0f0f;
+  color: #ffffff;
+  font-family: var(--font-inter);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e8c84a;
+}
+
+/* Gold shimmer text */
+.gold-text {
+  background: linear-gradient(
+    90deg,
+    #b8960c 0%,
+    #e8c84a 25%,
+    #d4af37 50%,
+    #e8c84a 75%,
+    #b8960c 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Input styles */
+.admin-input {
+  @apply w-full bg-jet-light border border-white/10 text-white rounded-lg px-4 py-2.5 
+         focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/50 
+         transition-all duration-200 placeholder:text-white/30;
+}
+
+.admin-select {
+  @apply w-full bg-jet-light border border-white/10 text-white rounded-lg px-4 py-2.5 
+         focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/50 
+         transition-all duration-200 appearance-none;
+}
+
+.admin-label {
+  @apply block text-sm font-medium text-white/70 mb-1.5;
+}
+
+/* Card styles */
+.admin-card {
+  @apply bg-jet-light border border-white/10 rounded-xl p-6;
+}
+
+/* Button styles */
+.btn-gold {
+  @apply bg-gold hover:bg-gold-light text-jet font-semibold px-6 py-2.5 rounded-lg 
+         transition-all duration-200 shadow-gold hover:shadow-gold-lg active:scale-95;
+}
+
+.btn-outline {
+  @apply border border-gold/50 text-gold hover:bg-gold/10 px-6 py-2.5 rounded-lg 
+         transition-all duration-200 active:scale-95;
+}
+
+.btn-danger {
+  @apply bg-red-600/20 text-red-400 border border-red-600/30 hover:bg-red-600/30 
+         px-4 py-2 rounded-lg transition-all duration-200 active:scale-95;
+}
+
+/* Table styles */
+.admin-table {
+  @apply w-full text-sm;
+}
+.admin-table th {
+  @apply text-left text-white/50 text-xs uppercase tracking-wider font-medium px-4 py-3 border-b border-white/5;
+}
+.admin-table td {
+  @apply px-4 py-3.5 border-b border-white/5 text-white/80;
+}
+.admin-table tr:last-child td {
+  @apply border-b-0;
+}
+.admin-table tr:hover td {
+  @apply bg-white/[0.02];
+}

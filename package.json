@@ -1,0 +1,15 @@
+{
+  "name": "mj-jewellers",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:admin": "npm run dev --workspace=apps/admin-panel",
+    "dev:customer": "npm run dev --workspace=apps/customer-web",
+    "build:admin": "npm run build --workspace=apps/admin-panel",
+    "build:customer": "npm run build --workspace=apps/customer-web"
+  },
+  "description": "MJ Jewellers - Premium Jewelry Web Application Monorepo"
+}
