@@ -4,7 +4,6 @@ import { Providers } from "./providers";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { OfferScrollingBanner } from "@/components/OfferScrollingBanner";
-
 export const metadata: Metadata = {
   title: "MJ Jewellers — Premium Gold & Diamond Jewellery",
   description:
@@ -21,7 +20,14 @@ export default function RootLayout({
       <body>
         <Providers>
           <Navbar />
-          <main className="pb-12">{children}</main>
+          <main
+            className="pb-12"
+            style={{
+              paddingBottom: "calc(3rem + env(safe-area-inset-bottom))",
+            }}
+          >
+            {children}
+          </main>
           <Footer />
           <OfferScrollingBanner />
         </Providers>

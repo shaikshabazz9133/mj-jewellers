@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { isAuthenticated } from "@/lib/auth";
 import { Sidebar } from "@/components/Sidebar";
 import { Header } from "@/components/Header";
+import { RouteChangeLoader } from "@/components/RouteChangeLoader";
 
 export default function DashboardLayout({
   children,
@@ -21,6 +22,7 @@ export default function DashboardLayout({
 
   return (
     <div className="flex h-screen overflow-hidden bg-jet">
+      <RouteChangeLoader />
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden lg:overflow-auto min-w-0">
         <Header />

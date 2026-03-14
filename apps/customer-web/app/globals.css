@@ -21,20 +21,25 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  max-width: 100vw;
+  /* smooth scroll only on desktop — on mobile it fights native momentum scroll */
 }
 
-html,
+@media (hover: hover) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   max-width: 100vw;
   overflow-x: hidden;
-}
-
-body {
   background-color: #0f0f0f;
   color: #ffffff;
   font-family: var(--font-inter);
   -webkit-font-smoothing: antialiased;
+  /* native momentum scrolling on iOS */
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Custom scrollbar */
@@ -98,6 +103,20 @@ body {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+/* On mobile, reduce expensive backdrop-blur to keep scrolling smooth */
+@media (max-width: 1024px) {
+  .glass {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .glass-dark {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(15, 15, 15, 0.92);
+  }
 }
 
 /* Luxury section titles */

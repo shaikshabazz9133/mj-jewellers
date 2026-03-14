@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   Package,
   Tag,
+  TrendingUp,
   LogOut,
   ChevronDown,
   Menu,
@@ -39,6 +40,11 @@ const navItems = [
       { label: "All Offers", href: "/offers", icon: List },
       { label: "Add Offer", href: "/offers/add", icon: Plus },
     ],
+  },
+  {
+    label: "Gold Rate",
+    href: "/gold-rate",
+    icon: TrendingUp,
   },
 ];
 

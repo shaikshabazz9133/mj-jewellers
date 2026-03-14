@@ -2,8 +2,9 @@
 
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { Upload, X, ImageIcon } from "lucide-react";
+import { Upload, X, ImageIcon, Sparkles } from "lucide-react";
 import type { Product } from "@/lib/store";
+import { useStore } from "@/lib/store";
 
 type ProductFormData = Omit<Product, "id" | "createdAt">;
 
@@ -28,6 +29,8 @@ const emptyForm: ProductFormData = {
   category: "Ring",
   image: "",
   goldWeight: 0,
+  goldKarat: 22,
+  makingCharges: 0,
   price: 0,
   discountAmount: 0,
   discountPercentage: 0,
@@ -44,6 +47,7 @@ export function ProductForm({
   loading,
   submitLabel = "Save Product",
 }: ProductFormProps) {
+  const { goldRate } = useStore();
   const [form, setForm] = useState<ProductFormData>({
     ...emptyForm,
     ...initialData,
@@ -154,7 +158,31 @@ export function ProductForm({
             </div>
           </div>
 
-          {/* Gold Weight & Price */}
+          {/* Gold Purity (Karat) */}
+          <div>
+            <label className="admin-label">Gold Purity *</label>
+            <div className="flex gap-2 mt-1">
+              {([18, 22, 24] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => set("goldKarat", k)}
+                  className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 ${
+                    form.goldKarat === k
+                      ? "bg-gold/20 border-gold text-gold"
+                      : "border-white/10 text-white/50 hover:border-white/30 hover:text-white"
+                  }`}
+                >
+                  <span className="block">{k}K</span>
+                  <span className="block text-[10px] font-normal mt-0.5 opacity-70">
+                    {k === 18 ? "75.0%" : k === 22 ? "91.6%" : "99.9%"}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Gold Weight & Making Charges */}
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="admin-label">Gold Weight (g) *</label>
@@ -174,19 +202,69 @@ export function ProductForm({
               )}
             </div>
             <div>
-              <label className="admin-label">Price (₹) *</label>
+              <label className="admin-label">Making Charges (₹)</label>
               <input
                 type="number"
                 min="0"
                 placeholder="0"
-                value={form.price || ""}
-                onChange={(e) => set("price", parseInt(e.target.value) || 0)}
+                value={form.makingCharges || ""}
+                onChange={(e) =>
+                  set("makingCharges", parseInt(e.target.value) || 0)
+                }
                 className="admin-input"
               />
-              {errors.price && (
-                <p className="text-red-400 text-xs mt-1">{errors.price}</p>
-              )}
+              <p className="text-white/30 text-xs mt-1">
+                Labor &amp; design charges
+              </p>
             </div>
+          </div>
+
+          {/* Price (auto-hint) */}
+          <div>
+            <label className="admin-label">Price (₹) *</label>
+            <input
+              type="number"
+              min="0"
+              placeholder="0"
+              value={form.price || ""}
+              onChange={(e) => set("price", parseInt(e.target.value) || 0)}
+              className="admin-input"
+            />
+            {/* Auto-suggested price */}
+            {form.goldWeight > 0 &&
+              (() => {
+                const ratePerGram =
+                  form.goldKarat === 18
+                    ? goldRate.k18
+                    : form.goldKarat === 24
+                      ? goldRate.k24
+                      : goldRate.k22;
+                const suggested = Math.round(
+                  form.goldWeight * ratePerGram + form.makingCharges,
+                );
+                return (
+                  <motion.div
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-center gap-2 mt-1.5"
+                  >
+                    <Sparkles className="w-3 h-3 text-gold/70" />
+                    <span className="text-xs text-white/40">
+                      Suggested at current {form.goldKarat}K rate:{" "}
+                      <button
+                        type="button"
+                        onClick={() => set("price", suggested)}
+                        className="text-gold/80 hover:text-gold underline underline-offset-2 font-medium"
+                      >
+                        ₹{suggested.toLocaleString("en-IN")}
+                      </button>
+                    </span>
+                  </motion.div>
+                );
+              })()}
+            {errors.price && (
+              <p className="text-red-400 text-xs mt-1">{errors.price}</p>
+            )}
           </div>
 
           {/* Discounts */}

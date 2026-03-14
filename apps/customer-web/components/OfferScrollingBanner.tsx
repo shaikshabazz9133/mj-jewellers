@@ -134,11 +134,18 @@ export function OfferScrollingBanner() {
   const repeated = [...activeOffers, ...activeOffers, ...activeOffers];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 select-none shadow-[0_-4px_30px_rgba(212,175,55,0.25)]">
+    <div
+      className="fixed bottom-0 left-0 right-0 z-50 select-none shadow-[0_-4px_30px_rgba(212,175,55,0.25)]"
+      style={{
+        paddingBottom: "env(safe-area-inset-bottom)",
+        willChange: "transform",
+        transform: "translateZ(0)",
+      }}
+    >
       {/* Top shimmer line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold/80 to-transparent" />
 
-      <div className="flex items-center h-12 bg-[#0f0f0f]/95 backdrop-blur-md border-t border-gold/30">
+      <div className="flex items-center h-12 bg-[#0f0f0f]/95 backdrop-blur-sm lg:backdrop-blur-md border-t border-gold/30">
         {/* Left badge — fixed */}
         <div className="shrink-0 flex items-center gap-2 px-4 h-full bg-gold text-jet z-10">
           <Flame className="w-4 h-4 fill-jet" />
@@ -151,12 +158,18 @@ export function OfferScrollingBanner() {
         </div>
 
         {/* Scrolling track */}
-        <div className="flex-1 overflow-hidden relative">
+        <div
+          className="flex-1 overflow-hidden relative"
+          style={{ transform: "translateZ(0)" }}
+        >
           {/* Fade edges */}
           <div className="pointer-events-none absolute left-0 top-0 h-full w-12 bg-gradient-to-r from-[#0f0f0f] to-transparent z-10" />
           <div className="pointer-events-none absolute right-0 top-0 h-full w-12 bg-gradient-to-l from-[#0f0f0f] to-transparent z-10" />
 
-          <div className="flex items-center animate-marquee whitespace-nowrap">
+          <div
+            className="flex items-center animate-marquee whitespace-nowrap"
+            style={{ willChange: "transform", transform: "translateZ(0)" }}
+          >
             {repeated.map((offer, i) => (
               <BannerItem
                 key={`${offer.id}-${i}`}

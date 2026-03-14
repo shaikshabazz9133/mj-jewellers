@@ -49,6 +49,7 @@ const config: Config = {
         shimmer: "shimmer 3s linear infinite",
         "pulse-gold": "pulseGold 2s ease-in-out infinite",
         marquee: "marquee 35s linear infinite",
+        ticker: "ticker 20s linear infinite",
       },
       keyframes: {
         fadeIn: {
@@ -74,6 +75,10 @@ const config: Config = {
         marquee: {
           "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-33.333%)" },
+        },
+        ticker: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
         },
       },
     },

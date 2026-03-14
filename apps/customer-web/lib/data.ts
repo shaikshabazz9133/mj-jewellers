@@ -3,7 +3,9 @@ export interface Product {
   name: string;
   category: "Ring" | "Bangle" | "Necklace" | "Earrings" | "Chain";
   image: string;
+  goldKarat: 18 | 22 | 24;
   goldWeight: number;
+  makingCharges: number;
   price: number;
   discountAmount: number;
   discountPercentage: number;
@@ -33,7 +35,9 @@ export const SEED_PRODUCTS: Product[] = [
     category: "Ring",
     image:
       "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&h=600&fit=crop",
+    goldKarat: 22,
     goldWeight: 5.2,
+    makingCharges: 21600,
     price: 45000,
     discountAmount: 2000,
     discountPercentage: 0,
@@ -50,7 +54,9 @@ export const SEED_PRODUCTS: Product[] = [
     category: "Bangle",
     image:
       "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=600&fit=crop",
+    goldKarat: 22,
     goldWeight: 12.5,
+    makingCharges: 8750,
     price: 65000,
     discountAmount: 0,
     discountPercentage: 10,
@@ -67,7 +73,9 @@ export const SEED_PRODUCTS: Product[] = [
     category: "Necklace",
     image:
       "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&h=600&fit=crop",
+    goldKarat: 22,
     goldWeight: 18.3,
+    makingCharges: 12650,
     price: 95000,
     discountAmount: 5000,
     discountPercentage: 0,
@@ -84,7 +92,9 @@ export const SEED_PRODUCTS: Product[] = [
     category: "Earrings",
     image:
       "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=600&fit=crop",
+    goldKarat: 18,
     goldWeight: 3.8,
+    makingCharges: 17900,
     price: 35000,
     discountAmount: 0,
     discountPercentage: 15,
@@ -101,7 +111,9 @@ export const SEED_PRODUCTS: Product[] = [
     category: "Chain",
     image:
       "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&h=600&fit=crop",
+    goldKarat: 22,
     goldWeight: 8.5,
+    makingCharges: 3750,
     price: 42000,
     discountAmount: 0,
     discountPercentage: 0,
@@ -118,7 +130,9 @@ export const SEED_PRODUCTS: Product[] = [
     category: "Ring",
     image:
       "https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=600&h=600&fit=crop",
+    goldKarat: 22,
     goldWeight: 6.1,
+    makingCharges: 10550,
     price: 38000,
     discountAmount: 3000,
     discountPercentage: 0,
@@ -135,7 +149,9 @@ export const SEED_PRODUCTS: Product[] = [
     category: "Necklace",
     image:
       "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600&h=600&fit=crop",
+    goldKarat: 22,
     goldWeight: 22.0,
+    makingCharges: 26000,
     price: 125000,
     discountAmount: 0,
     discountPercentage: 5,
@@ -152,7 +168,9 @@ export const SEED_PRODUCTS: Product[] = [
     category: "Earrings",
     image:
       "https://images.unsplash.com/photo-1630019852942-f89202989a59?w=600&h=600&fit=crop",
+    goldKarat: 22,
     goldWeight: 4.2,
+    makingCharges: 9100,
     price: 28000,
     discountAmount: 1500,
     discountPercentage: 0,
